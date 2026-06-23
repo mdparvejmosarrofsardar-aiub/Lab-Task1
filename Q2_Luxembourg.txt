@@ -1,0 +1,66 @@
+#include <GL/glut.h>
+
+void display() {
+    glClear(GL_COLOR_BUFFER_BIT);
+    glLoadIdentity();
+
+    // Top stripe (Red)
+    glColor3ub(232, 42, 57);
+    glBegin(GL_QUADS);
+        glVertex2f(-3, 5);
+        glVertex2f(3, 5);
+        glVertex2f(3, 4);
+        glVertex2f(-3, 4);
+    glEnd();
+
+    // Middle stripe (White)
+    glColor3ub(255, 255, 255);
+    glBegin(GL_QUADS);
+        glVertex2f(-3, 4);
+        glVertex2f(3, 4);
+        glVertex2f(3, 3);
+        glVertex2f(-3, 3);
+    glEnd();
+
+    // Bottom stripe (Light Blue)
+    glColor3ub(0, 174, 239);
+    glBegin(GL_QUADS);
+        glVertex2f(-3, 3);
+        glVertex2f(3, 3);
+        glVertex2f(3, 2);
+        glVertex2f(-3, 2);
+    glEnd();
+
+    // Outer border
+    glColor3f(0.0, 0.0, 0.0);
+    glLineWidth(3.0);
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-3, 5);
+        glVertex2f(3, 5);
+        glVertex2f(3, 2);
+        glVertex2f(-3, 2);
+    glEnd();
+
+    glFlush();
+}
+
+void init() {
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-6.0, 6.0, -6.0, 6.0);
+    glMatrixMode(GL_MODELVIEW);
+}
+
+int main(int argc, char** argv) {
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_RGB);
+    glutInitWindowSize(600, 600);
+    glutInitWindowPosition(200, 100);
+    glutCreateWindow("Luxembourg Flag");
+
+    init();
+    glutDisplayFunc(display);
+    glutMainLoop();
+    return 0;
+}
